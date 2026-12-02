@@ -14,7 +14,7 @@ Keep the existing `invoice_history.db`, `.env`, `.venv`, `ai_extractor.py`, `req
 
 The ZIP includes matching copies of support files for reference; do not overwrite user-specific secrets or history.
 
-## To Run Locally (Windows PowerShell)
+## To run the application locally, start the Streamlit server:
 
 ```powershell
 streamlit run app.py
