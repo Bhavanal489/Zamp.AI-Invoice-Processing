@@ -1,0 +1,32 @@
+[theme]
+base = "light"
+primaryColor = "#315F98"
+backgroundColor = "#F5F8FC"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#1E334D"
+font = "sans serif"
+baseFontSize = 16
+baseFontWeight = 450
+headingFont = "sans serif"
+headingFontSizes = ["2.1rem", "1.7rem", "1.35rem"]
+headingFontWeights = [850, 820, 780]
+metricValueFontSize = "2.0rem"
+metricValueFontWeight = 850
+borderColor = "#DCE6F1"
+dataframeBorderColor = "#DCE6F1"
+dataframeHeaderBackgroundColor = "#EAF2FC"
+dataframeHeaderTextColor = "#29496D"
+showWidgetBorder = true
+showSidebarBorder = true
+chartCategoricalColors = ["#83C59D", "#E9C36F", "#D98D8D", "#9BBCE2", "#A6D8D9"]
+
+[theme.sidebar]
+backgroundColor = "#EDF4FC"
+secondaryBackgroundColor = "#F9FBFE"
+textColor = "#263F5C"
+primaryColor = "#DCEBFC"
+borderColor = "#D7E3F1"
+
+[client]
+toolbarMode = "minimal"
+showErrorLinks = false

@@ -1,0 +1,13 @@
+PO_ID,Vendor_Name,Vendor_ID,Vendor_Approved,PO_Amount,Currency,Tolerance_Percent,PO_Status
+PO-501,ABC Office Supplies,VEN-001,True,10000.0,INR,5.0,Open
+PO-502,Bright Tech Solutions,VEN-002,True,25000.0,INR,3.0,Open
+PO-503,Northstar Stationery,VEN-003,True,8000.0,INR,5.0,Open
+PO-504,Metro Facilities,VEN-004,True,40000.0,INR,2.0,Open
+PO-505,QuickFix Services,VEN-005,False,15000.0,INR,5.0,Open
+PO-506,Apex Computer Parts,VEN-006,True,60000.0,INR,4.0,Open
+PO-507,GreenLeaf Packaging,VEN-007,True,12000.0,INR,5.0,Open
+PO-508,Prime Logistics,VEN-008,True,30000.0,INR,3.0,Open
+PO-509,Delta Printing House,VEN-009,True,9500.0,INR,5.0,Closed
+PO-510,Summit Safety Equipment,VEN-010,True,22000.0,INR,5.0,Open
+PO-77310,Larkfield Stationers,VEN-011,True,20000.0,INR,5.0,Open
+PO-5001,ABC Technologies Pvt Ltd,V001,True,50000.0,INR,5,Open

@@ -1,0 +1,9 @@
+streamlit
+pandas
+pdfplumber
+PyMuPDF
+pytesseract
+Pillow
+ollama
+google-genai>=1.0.0,<2
+pydantic>=2.7,<3

@@ -1,0 +1,10 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+.streamlit/secrets.toml
+invoice_history.db
+invoice_history.db-shm
+invoice_history.db-wal
