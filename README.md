@@ -1,53 +1,104 @@
-# Invoice Intelligence
+# Zamp.AI – Intelligent Invoice Processing System
 
-An AI-assisted invoice processing application that extracts invoice information, validates business rules, detects duplicate invoices, matches purchase orders, and maintains invoice history with manual review support.
+Intelligent Invoice Processing System is an AI-assisted invoice processing application designed to automate invoice data extraction, validation, duplicate detection, purchase order matching, and exception handling.
 
-## 🔗 Live Application
+It combines AI-powered document extraction with deterministic business rules to improve invoice processing accuracy and maintain traceable review decisions.
 
-**Deployed App:** https://zamp-invoice-processing-fqtv.onrender.com
+##  Application Links
 
-## Apply the Update
-
-Replace `app.py` and `.streamlit/config.toml` in the existing project.
-
-Keep the existing `invoice_history.db`, `.env`, `.venv`, `ai_extractor.py`, `requirements.txt`, `packages.txt`, and `po_dataset.csv`.
-
-The ZIP includes matching copies of support files for reference; do not overwrite user-specific secrets or history.
-
-## To run the application locally, start the Streamlit server:
-
-```powershell
+- **Deployed Application:** https://zamp-invoice-processing-fqtv.onrender.com
+- **Local Application:** http://localhost:8501
+- To run the application locally, start the Streamlit server:
 streamlit run app.py
-```
-Open http://localhost:8501 in your browser.
+Then open http://localhost:8501 in your browser.
 
-## What Each Page Does
+##  Key Features
 
-- **Overview:** Summarizes invoice counts, shows items awaiting attention, recent activity, and a shortcut to process a new invoice.
-- **Process Invoice:** Receives a PDF, extracts fields, runs vendor, duplicate, PO, tax, and amount checks, and displays a five-step workflow. Results show the decision banner first, extracted fields beside validation checks, then the PO comparison. Technical and raw details are available in expanders.
-- **Invoice History:** Search and filter past submissions, open full reasons, and export invoice history.
-- **Manual Review:** Reviewers can keep an item pending, reject it, or approve a `NEEDS REVIEW` invoice after checking duplicate status and supporting evidence and entering a note. Human approval is explicitly logged separately.
-- **Purchase Orders:** Browse the PO master with friendly labels, Yes/No vendor approval, and formatted money and tolerance values.
-- **Reports:** Show decision distribution and exportable summaries.
+- **AI-Powered Invoice Extraction:** Extracts relevant invoice information from uploaded PDF documents.
+- **OCR Support:** Processes scanned and image-based invoices.
+- **Vendor Validation:** Checks vendor identity and approval status.
+- **Duplicate Detection:** Identifies previously submitted invoices and potential duplicates.
+- **Purchase Order Matching:** Validates invoice details against purchase order records.
+- **Tax and Amount Validation:** Checks tax calculations and purchase order amount tolerance.
+- **Manual Review:** Allows reviewers to inspect, approve, reject, or keep flagged invoices pending.
+- **Invoice History:** Maintains processing records and decision details.
+- **Reports and Analytics:** Provides invoice processing summaries and exportable reports.
+- **System Health Monitoring:** Displays the status of application components.
 
-The sidebar includes the sole navigation, workspace status, system checks, About/help, and confirmation-protected demo history reset. Reset deletes invoice history and review audit records; back up first and use only when a clean demo dataset is intended.
+##  Application Workflow
 
-## Processing Explanation
+1. **Upload Invoice:** The user uploads a supplier invoice in PDF format.
+2. **Extract Information:** The application extracts invoice details using PDF text extraction, OCR, and AI assistance where required.
+3. **Validate Invoice:** The system checks required fields, vendor identity, duplicate status, purchase order details, tax calculations, and amount tolerance.
+4. **Generate Decision:** The application displays the processing decision along with validation results and reasons.
+5. **Manual Review:** Invoices requiring additional attention can be reviewed by a human reviewer, with the review action recorded separately.
 
-1. The document is received and native text is extracted where available; scanned or image-only pages use OCR.
-2. The fast rule-based parser reads known invoice patterns. Conditional local AI fallback may run when required information cannot be identified, if Ollama is available.
-3. The application validates required fields, duplicate status, vendor identity, PO status, tax arithmetic, and PO amount tolerance.
-4. The system displays the most appropriate automated decision with its reasons and supporting checks.
-5. A reviewer can correct or disposition a `NEEDS REVIEW` invoice. A manual approval requires duplicate verification, evidence verification, and a written note, and is separately logged.
+**Core Principle:** AI assists with reading invoice documents, while deterministic business rules drive automated validation and decision-making.
 
-**Principle:** AI helps read the document; deterministic business rules make the automated decision. A human approval is a separately recorded reviewer action.
+## 🛠️ Tech Stack
 
-## AI and Deployment
+| Component | Technology |
+|---|---|
+| Programming Language | Python |
+| User Interface | Streamlit |
+| Cloud AI Integration | Google Gemini API |
+| Local AI Fallback | Ollama |
+| Database | SQLite |
+| Invoice Input | PDF |
+| Document Processing | PDF Text Extraction and OCR |
+| Data Handling | Pandas |
 
-Local AI fallback requires Ollama running on the same machine. Streamlit Community Cloud does not automatically have access to local Ollama. Cloud deployment needs a hosted model endpoint/API, or the deployed version must visibly run in rules-only mode.
+##  Application Pages
 
-## Testing and Sample Data
+- **Overview:** Displays invoice processing summaries, pending attention items, recent activity, and a shortcut to process invoices.
+- **Process Invoice:** Uploads and processes invoices, displaying extracted information, validation checks, workflow stages, and processing decisions.
+- **Invoice History:** Searches and filters previous invoice submissions, displays processing details, and supports history export.
+- **Manual Review:** Allows reviewers to inspect flagged invoices and record review decisions with supporting notes.
+- **Purchase Orders:** Displays purchase order and vendor reference information used during invoice validation.
+- **Reports:** Presents processing decision summaries and exportable reports.
 
-See `UI_TEST_REPORT.md` for what was tested and the limitations.
+##  AI Integration and Deployment
 
-`sample_tests/` contains the supplied Gulf Foods digital invoice and an image-only OCR fixture derived from that invoice.
+### Cloud Deployment – Render
+
+The application is deployed on **Render** and uses the **Google Gemini API** for cloud-based AI invoice extraction.
+
+API credentials are configured through deployment environment variables.
+
+### Local AI Fallback – Ollama
+
+For local execution, the application supports an AI fallback using **Ollama**. Ollama must be installed and running on the same machine.
+
+The local and cloud AI configurations are separate.
+
+##  Testing and Sample Scenarios
+
+The `scenario_pdf/` folder contains sample invoice PDFs used to test different invoice processing scenarios.
+
+These scenarios include:
+
+- Happy Path
+- Duplicate Invoice
+- Amount Exceeds PO Tolerance
+- Missing PO Number
+- Scanned Invoice (OCR)
+- Unapproved Vendor
+
+The test scenarios help evaluate invoice extraction, validation, duplicate detection, purchase order matching, and exception handling.
+
+See `UI_TEST_REPORT.md` for testing details and documented limitations.
+
+##  Security Notes
+
+- Store API keys and credentials in environment variables or local configuration files.
+- Do not commit `.env` files or other sensitive credentials to GitHub.
+- Protect invoice history and review records from unauthorized access.
+- Back up the SQLite database before performing demo history resets.
+
+##  Future Enhancements
+
+- Improved invoice extraction for varied document layouts.
+- Additional invoice validation rules.
+- Enhanced reporting and analytics.
+- More robust audit and review capabilities.
+- Expanded integration with procurement and accounting systems.
