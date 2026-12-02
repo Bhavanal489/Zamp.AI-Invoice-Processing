@@ -609,13 +609,16 @@ def _label_regex(label):
 
 def _line_starts_with_known_label(line):
     for label in sorted(FIELD_LABELS, key=len, reverse=True):
+        escaped_label = re.escape(label).replace(r"\ ", r"\s+")
+
         pattern = re.compile(
-            rf"(?i)^\s*{re.escape(label).replace(r'\ ', r'\s+')}\s*(?::|[-–])"
+            rf"(?i)^\s*{escaped_label}\s*(?::|[-–])"
         )
+
         if pattern.search(line):
             return True
-    return False
 
+    return False
 
 def extract_label(text, labels):
     """Extract a text field from 'Label: value' or a label on the line above it."""
