@@ -610,13 +610,15 @@ def _label_regex(label):
 def _line_starts_with_known_label(line):
     for label in sorted(FIELD_LABELS, key=len, reverse=True):
         escaped_label = re.escape(label).replace(r"\ ", r"\s+")
+
         pattern = re.compile(
             rf"(?i)^\s*{escaped_label}\s*(?::|[-–])"
         )
+
         if pattern.search(line):
             return True
-    return False
 
+    return False
 
 def extract_label(text, labels):
     """Extract a text field from 'Label: value' or a label on the line above it."""
@@ -1832,20 +1834,6 @@ st.markdown(
     .ii-process-title { color:#1E3B60; font-size:19px; font-weight:850; margin-bottom:7px; }
     .ii-process-copy { color:#52677F; font-size:14px; line-height:1.55; }
     .ii-mini-note { color:#596F87; font-size:12px; line-height:1.5; padding:8px 2px; }
-    /* Live five-stage workflow */
-    .ii-stepper { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:9px; margin:10px 0 18px; }
-    .ii-step { background:#FFFFFF; color:#344B66; border:1px solid #DCE6F1; border-radius:12px; padding:12px 12px 11px; min-width:0; }
-    .ii-step-top { display:flex; align-items:center; gap:8px; margin-bottom:7px; }
-    .ii-step-no { width:27px; height:27px; flex:0 0 27px; display:inline-flex; align-items:center; justify-content:center; border-radius:9px; background:#EDF2F8; color:#405A78; font-size:12px; font-weight:850; }
-    .ii-step-name { color:#29435F; font-size:14px; font-weight:850; }
-    .ii-step-status { color:#596F87; font-size:12px; font-weight:750; }
-    .ii-step.pending { background:#FFFFFF; border-color:#DCE6F1; }
-    .ii-step.running { background:#EDF5FF; border:1.5px solid #9BBCE2; }
-    .ii-step.running .ii-step-no { background:#D4E6FB; color:#244E80; }
-    .ii-step.done { background:#F0F8F3; border-color:#C9E5D3; }
-    .ii-step.done .ii-step-no { background:#D7EFDF; color:#216B47; }
-    .ii-step.failed { background:#FFF1F0; border-color:#EFCBC8; }
-    .ii-step.failed .ii-step-no { background:#F9DAD7; color:#913B3B; }
     .ii-decision-chart { background:#FFFFFF; color:#344B66; border:1px solid #DCE6F1; border-radius:14px; padding:17px 18px; }
     .ii-chart-row { margin:0 0 15px; }
     .ii-chart-row:last-child { margin-bottom:0; }
@@ -1858,8 +1846,8 @@ st.markdown(
     .ii-muted-inline { color:#596F87; font-size:13px; }
     hr { border-color:#DCE6F1 !important; }
     footer { visibility:hidden; }
-    @media (max-width:980px) { .ii-stepper { grid-template-columns:repeat(3,minmax(0,1fr)); } .ii-page-title { font-size:29px; } }
-    @media (max-width:650px) { .block-container { padding-left:1rem !important; padding-right:1rem !important; } .ii-stepper { grid-template-columns:repeat(2,minmax(0,1fr)); } .ii-page-title { font-size:26px; } }
+    @media (max-width:980px) { .ii-page-title { font-size:29px; } }
+    @media (max-width:650px) { .block-container { padding-left:1rem !important; padding-right:1rem !important; } .ii-page-title { font-size:26px; } }
 
     /* Final UI polish: sharper hierarchy, consistent surfaces and responsive layout. */
     .block-container { max-width:1240px !important; padding-left:clamp(1rem,3vw,2.25rem) !important; padding-right:clamp(1rem,3vw,2.25rem) !important; }
@@ -1870,19 +1858,15 @@ st.markdown(
     .ii-attention-title { font-size:18px !important; font-weight:850 !important; margin-bottom:5px; }
     .ii-process-card { border-color:#C9D9EC !important; background:linear-gradient(145deg,#FFFFFF 0%,#F4F8FE 100%) !important; }
     .ii-process-icon { box-shadow:inset 0 0 0 1px #D2E2F5; }
-    .ii-step { min-height:90px; transition:border-color .15s ease, background .15s ease; }
     .ii-step.running { box-shadow:0 0 0 2px rgba(155,188,226,.18); }
-    .ii-step-status { line-height:1.45; }
     .ii-table tbody tr:hover td { background:#EDF5FF !important; }
     .ii-table thead th:first-child { border-top-left-radius:12px; }
     .ii-table thead th:last-child { border-top-right-radius:12px; }
     .stButton > button:focus-visible, .stDownloadButton > button:focus-visible { outline:3px solid #8CB5E5 !important; outline-offset:2px !important; }
     @media (max-width:1100px) {
-      .ii-stepper { grid-template-columns:repeat(3,minmax(0,1fr)); }
       .ii-page-title { font-size:30px; }
     }
     @media (max-width:760px) {
-      .ii-stepper { grid-template-columns:repeat(2,minmax(0,1fr)); }
       .ii-page-title { font-size:26px; }
       div[data-testid="stMetric"] { padding:13px !important; min-height:96px; }
       div[data-testid="stMetricValue"] * { font-size:25px !important; }
@@ -1914,7 +1898,7 @@ st.markdown(
     div[data-testid="stMetricValue"],div[data-testid="stMetricValue"] * { color:var(--ink) !important; -webkit-text-fill-color:var(--ink) !important; }
     .ii-card,.ii-decision-chart,.ii-table-wrap { background:var(--surface) !important; color:var(--ink-soft) !important; border-color:var(--line) !important; border-radius:var(--radius-card) !important; box-shadow:var(--shadow-card) !important; }
     .ii-process-card { background:var(--surface-soft) !important; border-color:var(--line) !important; }
-    .ii-process-icon,.ii-step-no { background:var(--accent-soft) !important; color:var(--accent) !important; }
+    .ii-process-icon,
     .ii-attention { background:var(--amber-soft) !important; color:var(--amber) !important; border-color:var(--amber-line) !important; }
     .ii-attention-title,.ii-attention-meta,.ii-attention-meta b,.ii-attention-meta span,.ii-attention-reason,.ii-attention-item { color:var(--amber) !important; }
     .ii-attention-item { border-color:var(--amber-line) !important; }
@@ -1924,12 +1908,11 @@ st.markdown(
     .ii-chip { background:var(--surface-soft) !important; color:var(--ink-soft) !important; border-color:var(--line) !important; }
     .ii-step,.ii-step.pending { background:var(--surface) !important; border-color:var(--line) !important; color:var(--ink-soft) !important; }
     .ii-step.running { background:var(--accent-soft) !important; border-color:#AFC4DD !important; }
-    .ii-step.running .ii-step-no { background:#D3E0EF !important; color:var(--ink) !important; }
+    .ii-step.running
     .ii-step.done { background:var(--green-soft) !important; border-color:var(--green-line) !important; }
-    .ii-step.done .ii-step-no { background:#D5E8DC !important; color:var(--green) !important; }
+    .ii-step.done
     .ii-step.failed { background:var(--red-soft) !important; border-color:var(--red-line) !important; }
-    .ii-step.failed .ii-step-no { background:#EFD7D7 !important; color:var(--red) !important; }
-    .ii-step-name { color:var(--ink) !important; }
+    .ii-step.failed
     .ii-step-status,.ii-muted-inline { color:var(--muted) !important; }
     .ii-chart-track { background:var(--surface-soft) !important; }
     .ii-chart-fill.approved { background:#83B99A !important; }
@@ -1967,40 +1950,157 @@ st.markdown(
     hr { border-color:var(--line) !important; }
     @media (max-width:760px) { .ii-card { padding:13px 14px !important; } }
 
-    /* Detailed vertical processing timeline, inspired by the requested workflow view. */
+    /* One expandable, explainable vertical workflow trace. */
     .ii-timeline-eyebrow { color:#607C9D; font-size:12px; font-weight:850; letter-spacing:.11em; margin:1px 0 7px; }
-    .ii-timeline-outcome { color:#71849B; font-size:13px; font-weight:650; margin:0 0 18px; }
+    .ii-timeline-outcome { color:#71849B; font-size:13px; font-weight:650; margin:0 0 15px; }
     .ii-timeline-outcome.failed { color:#9A4545; }
-    .ii-timeline { background:#FFFFFF; border:1px solid #D8E1EC; border-radius:12px; padding:22px 24px 8px; box-shadow:0 3px 12px rgba(35,53,77,.035); }
-    .ii-timeline-step { display:grid; grid-template-columns:34px minmax(0,1fr); column-gap:15px; position:relative; min-height:78px; }
-    .ii-timeline-step:last-child { min-height:48px; }
-    .ii-timeline-marker { position:relative; display:flex; justify-content:center; align-items:flex-start; }
-    .ii-timeline-marker:after { content:""; position:absolute; top:35px; bottom:-2px; width:2px; background:#D9E4EF; }
-    .ii-timeline-step:last-child .ii-timeline-marker:after { display:none; }
-    .ii-timeline-marker span { width:34px; height:34px; display:flex; align-items:center; justify-content:center; border-radius:50%; background:#EAF0F7; border:1px solid #D8E1EC; color:#6E829B; font-size:16px; font-weight:800; z-index:1; }
-    .ii-timeline-step.done .ii-timeline-marker span { background:#079B72; border-color:#079B72; color:#FFFFFF; font-size:20px; }
-    .ii-timeline-step.done .ii-timeline-marker:after { background:#92E7C7; }
-    .ii-timeline-step.running .ii-timeline-marker span { background:#DCEBFC; border:2px solid #4C78A8; color:#315F91; }
-    .ii-timeline-step.running .ii-timeline-marker:after { background:#B8CDE3; }
-    .ii-timeline-step.failed .ii-timeline-marker span { background:#FBE4E1; border-color:#E7B9B4; color:#9B4141; }
-    .ii-timeline-content { min-width:0; padding:3px 0 20px; }
-    .ii-timeline-heading { display:flex; align-items:baseline; justify-content:space-between; gap:14px; }
-    .ii-timeline-title { display:flex; align-items:center; gap:9px; min-width:0; color:#23354D; font-size:16px; line-height:1.4; }
-    .ii-timeline-title b { font-weight:800; }
-    .ii-timeline-chevron { color:#91A7C0; font-size:20px; font-weight:500; line-height:1; }
+    .ii-timeline { background:#FFFFFF; border:1px solid #D8E1EC; border-radius:12px; padding:18px 22px 8px; box-shadow:0 3px 12px rgba(35,53,77,.035); }
+    .ii-timeline-step { position:relative; border:0; margin:0; padding:0; background:transparent; }
+    .ii-timeline-step:not(:last-child):before { content:""; position:absolute; z-index:0; left:16px; top:34px; bottom:-1px; width:2px; background:#D9E4EF; }
+    .ii-timeline-step.done:not(:last-child):before { background:#92E7C7; }
+    .ii-timeline-summary { position:relative; z-index:1; display:flex; align-items:center; gap:13px; min-height:58px; padding:7px 2px; list-style:none; cursor:pointer; outline:none; }
+    .ii-timeline-summary::-webkit-details-marker { display:none; }
+    .ii-timeline-marker { flex:0 0 34px; width:34px; height:34px; display:flex; align-items:center; justify-content:center; border-radius:50%; background:#EAF0F7; border:1px solid #D8E1EC; color:#6E829B; font-size:15px; font-weight:850; }
+    .ii-timeline-step.done .ii-timeline-marker { background:#079B72; border-color:#079B72; color:#FFFFFF; font-size:20px; }
+    .ii-timeline-step.running .ii-timeline-marker { background:#DCEBFC; border:2px solid #4C78A8; color:#315F91; }
+    .ii-timeline-step.failed .ii-timeline-marker { background:#FBE4E1; border-color:#E7B9B4; color:#9B4141; }
+    .ii-timeline-step.review .ii-timeline-marker { background:#FFF3D8; border-color:#EED9A6; color:#8B641B; }
+    .ii-timeline-main { display:flex; flex:1 1 auto; min-width:0; flex-direction:column; gap:3px; }
+    .ii-timeline-title { color:#23354D; font-size:15px; line-height:1.35; font-weight:800; }
+    .ii-timeline-hint { color:#71849B; font-size:13px; line-height:1.4; }
     .ii-timeline-time { flex:0 0 auto; color:#91A5BD; font-size:12px; font-weight:750; font-variant-numeric:tabular-nums; }
-    .ii-timeline-detail { margin-top:5px; color:#71849B; font-size:14px; line-height:1.55; overflow-wrap:anywhere; }
+    .ii-timeline-state-label { flex:0 0 auto; color:#71849B; font-size:11px; font-weight:750; }
+    .ii-timeline-state-label.done { color:#21805D; }
+    .ii-timeline-state-label.running { color:#315F91; }
+    .ii-timeline-state-label.review { color:#8B641B; }
+    .ii-timeline-state-label.failed { color:#9B4141; }
+    .ii-timeline-chevron { flex:0 0 auto; color:#91A7C0; font-size:22px; line-height:1; transition:transform .2s ease; }
+    .ii-timeline-step[open] .ii-timeline-chevron { transform:rotate(90deg); }
     .ii-timeline-step.running .ii-timeline-title { color:#315F91; }
     .ii-timeline-step.failed .ii-timeline-title { color:#9B4141; }
+    .ii-timeline-panel { margin:0 0 13px 47px; padding:13px 15px; border:1px solid #E0E8F1; border-radius:10px; background:#F7FAFE; color:#344B66; animation:iiReveal .18s ease-out; }
+    @keyframes iiReveal { from { opacity:0; transform:translateY(-4px); } to { opacity:1; transform:translateY(0); } }
+    .ii-detail-muted { color:#71849B; font-size:13px; line-height:1.5; padding:4px 0; }
+    .ii-detail-table-wrap { width:100%; overflow-x:auto; margin:4px 0 10px; }
+    .ii-detail-table { width:100%; border-collapse:collapse; font-size:13px; color:#344B66; }
+    .ii-detail-table th { text-align:left; padding:8px 9px; background:#EAF2FC; color:#29496D; font-weight:800; border-bottom:1px solid #D5E1EF; white-space:nowrap; }
+    .ii-detail-table td { padding:8px 9px; border-bottom:1px solid #E4EBF3; vertical-align:top; overflow-wrap:anywhere; }
+    .ii-detail-table tr:last-child td { border-bottom:0; }
+    .ii-detail-checks { display:flex; flex-direction:column; gap:8px; margin-top:8px; }
+    .ii-detail-check { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding:9px 10px; background:#FFFFFF; border:1px solid #E1E9F2; border-radius:8px; }
+    .ii-detail-check b { color:#23354D; font-size:13px; }
+    .ii-detail-badge { flex:0 0 auto; border-radius:999px; padding:3px 8px; font-size:11px; font-weight:850; border:1px solid; }
+    .ii-detail-badge.pass { background:#EAF6EF; color:#205F40; border-color:#C9E5D3; }
+    .ii-detail-badge.fail { background:#FFF0EF; color:#913B3B; border-color:#EFCBC8; }
+    .ii-detail-badge.review { background:#FFF5DF; color:#76500C; border-color:#EED9A6; }
+    .ii-detail-badge.neutral { background:#EEF4FB; color:#405C7D; border-color:#D8E4F1; }
     @media (max-width:700px) {
-      .ii-timeline { padding:18px 15px 5px; }
-      .ii-timeline-step { grid-template-columns:30px minmax(0,1fr); column-gap:11px; min-height:82px; }
-      .ii-timeline-marker span { width:30px; height:30px; }
-      .ii-timeline-marker:after { top:31px; }
+      .ii-timeline { padding:14px 12px 5px; }
+      .ii-timeline-summary { gap:9px; min-height:58px; }
+      .ii-timeline-marker { flex-basis:30px; width:30px; height:30px; }
+      .ii-timeline-step:not(:last-child):before { left:14px; top:32px; }
       .ii-timeline-title { font-size:14px; }
-      .ii-timeline-detail { font-size:13px; }
-      .ii-timeline-heading { align-items:flex-start; gap:7px; }
+      .ii-timeline-hint { font-size:12px; }
+      .ii-timeline-panel { margin-left:39px; padding:10px; }
+      .ii-timeline-time { font-size:11px; }
+      .ii-timeline-state-label { display:none; }
     }
+    
+    /* Contrast and legibility refinements for the soft-light theme. */
+    html, body, [data-testid="stAppViewContainer"], .stApp {
+      color: #23354D !important;
+      font-size: 15px !important;
+    }
+    .stApp p, .stApp li, .stApp label, .stApp [data-testid="stCaptionContainer"] {
+      color: #344B66 !important;
+      font-size: 14px !important;
+      line-height: 1.5 !important;
+    }
+    .stApp [data-testid="stCaptionContainer"] {
+      color: #526780 !important;
+    }
+    .stApp small, .stApp .small, .stApp [data-testid="stMarkdownContainer"] small {
+      color: #526780 !important;
+      font-size: 13px !important;
+      line-height: 1.45 !important;
+    }
+    .stApp h1, .stApp h2, .stApp h3, .stApp h4 {
+      color: #23354D !important;
+      line-height: 1.25 !important;
+    }
+    /* Disabled action buttons remain visible and clearly unavailable. */
+    div[class*="st-key-run_invoice_processing"] button:disabled,
+    div[class*="st-key-sidebar_restart_demo"] button:disabled {
+      background: #FBE8E8 !important;
+      border: 1px solid #DFA5A5 !important;
+      color: #963F48 !important;
+      -webkit-text-fill-color: #963F48 !important;
+      opacity: 1 !important;
+      cursor: not-allowed !important;
+      box-shadow: none !important;
+    }
+    div[class*="st-key-run_invoice_processing"] button:disabled *,
+    div[class*="st-key-sidebar_restart_demo"] button:disabled * {
+      color: #963F48 !important;
+      -webkit-text-fill-color: #963F48 !important;
+      opacity: 1 !important;
+    }
+    div[class*="st-key-run_invoice_processing"] button:disabled:hover,
+    div[class*="st-key-sidebar_restart_demo"] button:disabled:hover {
+      background: #FBE8E8 !important;
+      border-color: #DFA5A5 !important;
+    }
+    /* Keep secondary information readable without making the interface harsh. */
+    .ii-section-subtitle, .ii-timeline-outcome, .ii-side-help,
+    .ii-brand-sub, .ii-side-label, .ii-side-status {
+      color: #526780 !important;
+    }
+    .ii-timeline-summary, .ii-timeline-detail, .ii-table-wrap,
+    .ii-health, .ii-empty {
+      color: #344B66 !important;
+    }
+    .ii-timeline-eyebrow {
+      color: #4D6F95 !important;
+      font-size: 13px !important;
+    }
+
+    
+    /* Balanced typography: readable at normal viewing distance, without oversized UI. */
+    .stApp, .stApp p, .stApp li, .stApp label,
+    .stApp [data-testid="stMarkdownContainer"],
+    .stApp [data-testid="stCaptionContainer"] {
+      font-size: 14px !important;
+      line-height: 1.5 !important;
+    }
+    .stApp [data-testid="stCaptionContainer"],
+    .stApp [data-testid="stCaptionContainer"] * {
+      font-size: 13.5px !important;
+      line-height: 1.45 !important;
+      color: #526780 !important;
+    }
+    .ii-page-desc { font-size: 15px !important; }
+    .ii-section-title { font-size: 20px !important; }
+    .ii-section-subtitle { font-size: 14px !important; }
+    .ii-side-label { font-size: 12px !important; }
+    .ii-brand-sub, .ii-side-footer { font-size: 12px !important; }
+    .ii-health-row, .ii-health-row b { font-size: 13px !important; }
+    .ii-timeline-title { font-size: 15px !important; }
+    .ii-timeline-hint { font-size: 13.5px !important; }
+    .ii-timeline-time { font-size: 13px !important; color: #526780 !important; }
+    .ii-timeline-state-label { font-size: 12px !important; }
+    .ii-detail-muted { font-size: 13.5px !important; color: #526780 !important; }
+    .ii-detail-table { font-size: 13.5px !important; }
+    .ii-detail-table th, .ii-detail-table td { font-size: 13.5px !important; line-height: 1.45 !important; }
+    .ii-detail-check b { font-size: 14px !important; }
+    .ii-detail-badge, .ii-status-badge { font-size: 12px !important; }
+    .ii-mini-note, .ii-muted-inline, .ii-attention-reason { font-size: 13px !important; }
+    .ii-side-help { font-size: 13.5px !important; line-height: 1.5 !important; }
+    @media (max-width:760px) {
+      .ii-timeline-title { font-size: 14.5px !important; }
+      .ii-timeline-hint { font-size: 13px !important; }
+      .ii-timeline-time { font-size: 12.5px !important; }
+    }
+
     </style>
     """,
     unsafe_allow_html=True,
@@ -2189,118 +2289,271 @@ def show_light_table(data, *, key=None, height=None, hide_index=True, column_con
 
 
 def render_process_workflow(completed=0, decision=None, state="pending", failed_stage=None):
-    """Render the invoice processing as an accessible, detailed vertical timeline."""
+    """Render one expandable vertical trace using only data produced by this run."""
     steps = [
-        ("Receive document", "PDF received and checked"),
-        ("Read invoice", "Extract invoice text and fields"),
-        ("Validate fields and arithmetic", "Required fields and invoice totals"),
-        ("Verify vendor", "Resolve vendor against the master data"),
-        ("Check for duplicates", "Compare vendor and invoice identity"),
-        ("Match purchase order", "Match invoice PO to the PO master"),
-        ("Check PO balance and line items", "Check PO status, amount and tolerance"),
-        ("Decide and route", "Record decision and route exceptions"),
+        ("Receive document", "PDF receipt and file validation"),
+        ("Read invoice", "Read invoice content and extracted fields"),
+        ("Validate fields and arithmetic", "Required fields and tax arithmetic"),
+        ("Verify vendor", "Vendor identity and approval checks"),
+        ("Check for duplicates", "Exact and near-duplicate checks"),
+        ("Match purchase order", "Invoice-to-PO reference and vendor match"),
+        ("3-way match: PO balance and goods received", "PO balance, tolerance and goods-received evidence"),
+        ("Decide and route", "Recorded decision and review routing"),
     ]
-
-    # Translate the existing processing milestones to the more detailed timeline.
-    stage_to_done = {0: 0, 1: 1, 2: 2, 3: 4, 4: 7, 5: 8}
-    done_count = stage_to_done.get(int(completed or 0), 0)
-    current_index = min(done_count, 7)
-    if state == "done":
-        done_count = 8
-    elif state == "running":
-        done_count = min(done_count, 7)
-    elif state == "pending":
-        done_count = 0
-    elif state == "failed":
-        # Failures during the combined rule-validation call are shown at its first
-        # detailed rule step; later rule steps remain pending rather than implying success.
-        failed_map = {0: 0, 1: 1, 2: 2, 3: 4, 4: 4, 5: 7}
-        current_index = failed_map.get(int(failed_stage or 0), 0)
-        done_count = current_index
-
     invoice = st.session_state.get("last_invoice_data") or {}
     metadata = st.session_state.get("last_extraction_metadata") or {}
     validation = st.session_state.get("last_validation") or {}
     checks = validation.get("checks") or []
     timings = st.session_state.get("process_step_durations") or {}
-    uploaded_name = st.session_state.get("uploaded_pdf_name") or "Invoice PDF"
+    file_name = st.session_state.get("uploaded_pdf_name") or ""
+    file_bytes = st.session_state.get("uploaded_pdf_bytes") or b""
     line_items = metadata.get("line_items") or []
-    vendor_name = str(invoice.get("vendor_name") or "Vendor identity checked")
-    invoice_number = str(invoice.get("invoice_number") or "invoice number")
-    po_number = str(invoice.get("po_number") or "purchase order")
-    amount = invoice.get("invoice_total")
-    currency = str(invoice.get("currency") or "INR")
+    po_summary = validation.get("po_summary") or {}
+    po_number = invoice.get("PO Number") or invoice.get("po_number")
+    currency = str(invoice.get("Currency") or invoice.get("currency") or "INR")
 
-    def find_check(*terms):
-        for check in checks:
-            name = str(check.get("Validation Check", "")).lower()
-            if any(term in name for term in terms):
-                status_text = str(check.get("Status", "checked")).upper()
-                detail = str(check.get("Details", "")).strip()
-                return f"{status_text} · {detail}" if detail else status_text
-        return "Included in the invoice rule checks"
+    def esc(value):
+        if value is None or value == "":
+            return "Not available in the extracted data"
+        return html_lib.escape(str(value))
 
-    details = [
-        f"{uploaded_name} · PDF document received",
-        f"Invoice {invoice_number} · {len(line_items)} line item(s) identified",
-        "Required fields, line totals and invoice arithmetic checked",
-        str(st.session_state.get("last_vendor_resolution_note") or f"Vendor: {vendor_name}"),
-        find_check("duplicate"),
-        find_check("purchase order", "po match", "po number"),
-        find_check("balance", "tolerance", "goods received", "3-way", "three-way"),
-        "Decision recorded to invoice history" if state == "done" else "Save decision and route review exceptions",
+    def money(value):
+        if value is None or value == "":
+            return "Not available"
+        try:
+            return html_lib.escape(format_inr(value, currency))
+        except Exception:
+            return esc(value)
+
+    def check_rows(*terms):
+        matched = []
+        for item in checks:
+            name = str(item.get("Validation Check", ""))
+            if any(term in name.lower() for term in terms):
+                matched.append(item)
+        if not matched:
+            return '<div class="ii-detail-muted">No corresponding validation result is available yet.</div>'
+        html = '<div class="ii-detail-checks">'
+        for item in matched:
+            status_text = str(item.get("Status", "NOT RECORDED")).upper()
+            cls = "pass" if status_text == "PASS" else "fail" if status_text == "FAIL" else "review" if status_text in {"REVIEW", "SKIPPED"} else "neutral"
+            html += (
+                '<div class="ii-detail-check"><div><b>' + esc(item.get("Validation Check")) + '</b>'
+                '<div class="ii-detail-muted">' + esc(item.get("Details")) + '</div></div>'
+                '<span class="ii-detail-badge ' + cls + '">' + esc(status_text) + '</span></div>'
+            )
+        return html + '</div>'
+
+    def detail_table(rows, headers=("Field", "Value")):
+        if not rows:
+            return '<div class="ii-detail-muted">No details were returned for this stage.</div>'
+        out = '<div class="ii-detail-table-wrap"><table class="ii-detail-table"><thead><tr>'
+        out += ''.join('<th>' + esc(h) + '</th>' for h in headers) + '</tr></thead><tbody>'
+        for row in rows:
+            out += '<tr>' + ''.join('<td>' + esc(v) + '</td>' for v in row) + '</tr>'
+        return out + '</tbody></table></div>'
+
+    # Stage 1: file receipt and validation
+    file_valid = bool(file_bytes.startswith(b"%PDF-")) if file_bytes else False
+    stage_details = []
+    stage_details.append(detail_table([
+        ("Uploaded filename", file_name or "No file selected"),
+        ("File size", f"{len(file_bytes):,} bytes" if file_bytes else "Not available"),
+        ("PDF signature validation", "Valid PDF header detected" if file_valid else "Not yet validated / invalid PDF"),
+        ("Receipt state", "Accepted by uploader" if file_bytes else "Awaiting upload"),
+    ]))
+
+    # Stage 2: extracted fields and line items
+    field_rows = []
+    for key, label in [
+        ("Invoice Number", "Invoice number"), ("Vendor Name", "Vendor name"),
+        ("Vendor ID", "Vendor ID"), ("Invoice Date", "Invoice date"),
+        ("PO Number", "PO number"), ("Subtotal", "Amount before tax"),
+        ("GST", "Tax amount"), ("Total Amount", "Total amount"),
+        ("Currency", "Currency"), ("Tax ID", "Tax ID"),
+        ("Payment Account", "Pay-to account"),
+    ]:
+        val = invoice.get(key)
+        if val not in (None, ""):
+            if key in {"Subtotal", "GST", "Total Amount"}:
+                val = money(val)
+            field_rows.append((label, val))
+    stage2 = detail_table(field_rows)
+    if line_items:
+        line_rows = []
+        for i, item in enumerate(line_items, 1):
+            line_rows.append((i, item.get("item_code") or "", item.get("description") or "Not extracted", item.get("quantity"), item.get("unit") or "", money(item.get("unit_price")), money(item.get("amount"))))
+        stage2 += detail_table(line_rows, ("#", "Item code", "Description", "Qty", "Unit", "Unit price", "Line amount"))
+    else:
+        stage2 += '<div class="ii-detail-muted">No line items were returned by the extractor.</div>'
+    stage_details.append(stage2)
+
+    # Stage 3: field completeness and arithmetic checks
+    arithmetic_rows = []
+    for item in checks:
+        n = str(item.get("Validation Check", "")).lower()
+        if any(t in n for t in ("required fields", "tax calculation", "arithmetic", "invoice date")):
+            arithmetic_rows.append(item)
+    subtotal = invoice.get("Subtotal")
+    tax = invoice.get("GST")
+    total = invoice.get("Total Amount")
+    calc_rows = [("Amount before tax", money(subtotal)), ("Tax amount", money(tax)), ("Extracted invoice total", money(total))]
+    try:
+        if subtotal not in (None, "") and tax not in (None, ""):
+            calc_rows.append(("Subtotal + tax", money(float(to_number(subtotal)) + float(to_number(tax)))))
+    except Exception:
+        pass
+    stage3 = detail_table(calc_rows) + check_rows("required fields", "tax calculation", "arithmetic", "invoice date")
+    if arithmetic_rows:
+        stage_details.append(stage3)
+    else:
+        stage_details.append(stage3)
+
+    # Stage 4: vendor checks and resolution
+    vendor_note = st.session_state.get("last_vendor_resolution_note")
+    stage_details.append(
+        detail_table([
+            ("Invoice vendor", invoice.get("Vendor Name")),
+            ("Invoice vendor ID", invoice.get("Vendor ID")),
+            ("Vendor resolution", vendor_note or "No separate vendor resolution note recorded"),
+            ("Tax ID", invoice.get("Tax ID") or invoice.get("GSTIN") or "Not extracted"),
+            ("Pay-to account", invoice.get("Payment Account") or invoice.get("Bank Account") or "Not extracted"),
+        ]) + check_rows("vendor approval", "vendor id matching", "vendor name matching", "currency matching")
+    )
+
+    # Stage 5: duplicate detection
+    stage_details.append(check_rows("duplicate"))
+
+    # Stage 6: purchase-order reference and vendor match
+    po_rows = [("Invoice PO number", po_number or "Not extracted")]
+    if po_number and not purchase_orders.empty:
+        try:
+            po_match = purchase_orders[purchase_orders["PO_ID"].astype(str).str.strip().str.upper() == str(po_number).strip().upper()]
+            if not po_match.empty:
+                po = po_match.iloc[0]
+                for col, label in [("PO_ID", "Matched PO"), ("Vendor_ID", "PO vendor ID"), ("Vendor_Name", "PO vendor name"), ("PO_Amount", "PO amount"), ("PO_Status", "PO status")]:
+                    if col in po.index:
+                        val = money(po[col]) if col == "PO_Amount" else po[col]
+                        po_rows.append((label, val))
+        except Exception:
+            pass
+    stage_details.append(detail_table(po_rows) + check_rows("po matching", "vendor id matching", "vendor name matching", "po status"))
+
+    # Stage 7: amount balance and goods-received checks (only show available source fields)
+    balance_rows = []
+    for key, label in [
+        ("PO Amount", "Original PO amount"), ("Previously Approved", "Previously approved invoices"),
+        ("Current Invoice", "Current invoice"), ("Cumulative Amount", "Cumulative invoice amount"),
+        ("Maximum Allowed", "Maximum allowed including tolerance"),
+        ("Remaining Allowed", "Remaining PO allowance"), ("Projected Remaining", "Projected remaining after approval"),
+        ("Tolerance", "Configured tolerance (%)"),
+    ]:
+        if key in po_summary:
+            balance_rows.append((label, money(po_summary[key]) if key != "Tolerance" else f"{po_summary[key]}%"))
+    goods_cols = [c for c in purchase_orders.columns if any(t in c.lower() for t in ("received", "grn", "delivered", "receipt", "quantity"))]
+    if po_number and goods_cols:
+        try:
+            po_match = purchase_orders[purchase_orders["PO_ID"].astype(str).str.strip().str.upper() == str(po_number).strip().upper()]
+            if not po_match.empty:
+                for col in goods_cols:
+                    balance_rows.append((f"{col} (PO source)", po_match.iloc[0][col]))
+        except Exception:
+            pass
+    stage_details.append(detail_table(balance_rows) + check_rows("po amount", "tolerance", "balance", "goods received", "3-way", "three-way"))
+
+    # Stage 8: recorded decision and routing
+    decision_text = validation.get("decision") or decision or "Not decided yet"
+    final_rows = [
+        ("Final decision", decision_text),
+        ("Decision explanation", validation.get("reason") or "No decision has been recorded yet"),
+        ("History record ID", st.session_state.get("last_history_id") or "Not saved yet"),
+        ("Review routing", "Manual Review queue" if decision_text == "NEEDS REVIEW" else "No manual review routing recorded"),
     ]
-    if state == "done" and decision:
-        details[7] = f"{decision} · {format_inr(amount, currency)} · {vendor_name}"
+    stage_details.append(detail_table(final_rows))
 
-    duration_keys = ["receive", ("read", "fields"), "validation", "vendor", None, None, None, "save"]
-    def duration_label(key):
-        if key is None:
-            return ""
-        if isinstance(key, tuple):
-            values = [timings.get(item) for item in key if timings.get(item) is not None]
-            value = sum(values) if values else None
-        else:
-            value = timings.get(key)
+    def timing_label(key):
+        value = timings.get(key)
         if value is None:
             return ""
-        if value >= 1000:
-            return f"{value / 1000:.1f} s"
-        return f"{value:.0f} ms"
+        return f"{value/1000:.1f} s" if value >= 1000 else f"{value:.0f} ms"
 
-    rows = []
-    for index, ((title, hint), detail, timing_key) in enumerate(zip(steps, details, duration_keys)):
-        if index < done_count:
-            step_state = "done"
-        elif state == "running" and index == current_index:
-            step_state = "running"
-        elif state == "failed" and index == current_index:
-            step_state = "failed"
-        else:
-            step_state = "pending"
-        symbols = {"done": "✓", "running": "↻", "failed": "×", "pending": str(index + 1)}
-        timing = duration_label(timing_key)
-        rows.append(
-            f'<div class="ii-timeline-step {step_state}">'
-            f'<div class="ii-timeline-marker"><span>{symbols[step_state]}</span></div>'
-            f'<div class="ii-timeline-content"><div class="ii-timeline-heading">'
-            f'<div class="ii-timeline-title"><b>{index + 1}. {html_lib.escape(title)}</b>'
-            f'<span class="ii-timeline-chevron">›</span></div>'
-            f'<div class="ii-timeline-time">{html_lib.escape(timing)}</div></div>'
-            f'<div class="ii-timeline-detail">{html_lib.escape(str(detail or hint))}</div>'
-            f'</div></div>'
-        )
-
-    heading = '<div class="ii-timeline-eyebrow">WHAT THE PROCESS DID</div>'
-    if state == "done" and decision:
-        outcome = f'<div class="ii-timeline-outcome">Processing complete · {html_lib.escape(str(decision))}</div>'
+    # Overall execution markers follow real milestones. Rule-level results are
+    # classified from the validator's returned checks, not inferred as passes.
+    milestone_done = {0: 0, 1: 1, 2: 2, 3: 2, 4: 7, 5: 8}.get(int(completed or 0), 0)
+    if state == "done":
+        milestone_done = 8
     elif state == "failed":
-        outcome = '<div class="ii-timeline-outcome failed">Processing stopped · Inspect the error message</div>'
-    elif state == "running":
-        outcome = '<div class="ii-timeline-outcome">Processing invoice · Steps update as each stage completes</div>'
+        milestone_done = min(milestone_done, 7)
+    elif state == "pending":
+        milestone_done = 0
+
+    def check_state(terms):
+        found = [c for c in checks if any(t in str(c.get("Validation Check", "")).lower() for t in terms)]
+        if not found:
+            return None
+        statuses = {str(c.get("Status", "")).upper() for c in found}
+        if "FAIL" in statuses:
+            return "failed"
+        if "REVIEW" in statuses or "SKIPPED" in statuses:
+            return "review"
+        if statuses and statuses <= {"PASS", "NOT USED"}:
+            return "done"
+        return None
+
+    rule_terms = [None, None, ("required fields", "tax calculation", "arithmetic"), ("vendor approval", "vendor id matching", "vendor name matching"), ("duplicate",), ("po matching",), ("po amount", "tolerance", "goods received", "3-way", "three-way"), None]
+    duration_keys = ["receive", ("read", "fields"), "validation", "vendor", None, None, None, "save"]
+    html = (
+        '<div class="ii-section-title" style="margin-top:20px">Invoice processing trace</div>'
+        '<div class="ii-section-subtitle">Expand a stage to inspect the actual extraction and validation evidence.</div>'
+        '<div class="ii-timeline-eyebrow">WHAT THE PROCESS DID</div>'
+    )
+    if state == "done":
+        html += '<div class="ii-timeline-outcome">Processing complete · ' + esc(decision_text) + '</div>'
+    elif state == "failed":
+        html += '<div class="ii-timeline-outcome failed">Processing stopped · inspect the error below</div>'
     else:
-        outcome = '<div class="ii-timeline-outcome">Upload an invoice and start processing to see each step</div>'
-    return heading + outcome + '<div class="ii-timeline">' + "".join(rows) + '</div>'
+        html += '<div class="ii-timeline-outcome">Stages reflect the current processing run. Expand a completed stage to inspect its source data and checks.</div>'
+    html += '<div class="ii-timeline">'
+    for i, ((title, hint), detail) in enumerate(zip(steps, stage_details)):
+        if state == "failed" and i == min(int(failed_stage or 0), 7):
+            status = "failed"
+        elif i < milestone_done:
+            status = "done"
+        elif state == "running" and i == min(milestone_done, 7):
+            status = "running"
+        else:
+            status = "pending"
+        if rule_terms[i] and (i < milestone_done or state == "done"):
+            check_status = check_state(rule_terms[i])
+            if check_status in {"failed", "review"}:
+                status = check_status
+            # If no rule-level result was returned, retain the milestone status.
+            # The expanded panel explicitly says evidence is unavailable; don't
+            # label an entire stage as review-required merely because a check name
+            # wasn't recorded by the existing validator.
+        symbols = {"done": "✓", "running": "↻", "failed": "×", "review": "!", "pending": str(i+1)}
+        state_labels = {"done": "Completed", "running": "In progress", "failed": "Failed", "review": "Review required / not verified", "pending": "Pending"}
+        timing = ""
+        keys = duration_keys[i]
+        if isinstance(keys, tuple):
+            vals = [timings.get(k) for k in keys if timings.get(k) is not None]
+            if vals:
+                total_ms = sum(vals)
+                timing = f"{total_ms/1000:.1f} s" if total_ms >= 1000 else f"{total_ms:.0f} ms"
+        else:
+            timing = timing_label(keys)
+        expanded = " open" if status in {"running", "failed"} else ""
+        html += (
+            f'<details class="ii-timeline-step {status}"{expanded}>'
+            f'<summary class="ii-timeline-summary"><span class="ii-timeline-marker">{symbols[status]}</span>'
+            f'<span class="ii-timeline-main"><span class="ii-timeline-title">{i+1}. {esc(title)}</span>'
+            f'<span class="ii-timeline-hint">{esc(hint)}</span></span>'
+            f'<span class="ii-timeline-time">{esc(timing)}</span><span class="ii-timeline-state-label {status}">{state_labels[status]}</span>'
+            f'<span class="ii-timeline-chevron">›</span></summary>'
+            f'<div class="ii-timeline-panel">{detail}</div></details>'
+        )
+    html += '</div>'
+    return html
 
 
 def render_decision_banner(decision, reason):
@@ -2505,25 +2758,150 @@ if active_page == "Overview":
 
 # 10. PROCESS INVOICE
 # ============================================================
-if active_page == "Process Invoice":
-    st.markdown('<div class="ii-section-title" style="margin-top:0">Invoice processing trace</div><div class="ii-section-subtitle">Follow the document from receipt through extraction, deterministic checks and the recorded decision.</div>', unsafe_allow_html=True)
-    workflow_placeholder = st.empty()
-    stored_decision = (st.session_state.get("last_validation") or {}).get("decision")
-    stored_stage = int(st.session_state.get("process_stage", 0))
-    stored_state = st.session_state.get("process_state", "pending")
-    workflow_placeholder.markdown(
-        render_process_workflow(stored_stage, stored_decision, stored_state, st.session_state.get("process_failed_stage")),
-        unsafe_allow_html=True,
-    )
+def clear_invoice_upload():
+    """Clear the uploader and cached file before processing."""
+    st.session_state["invoice_pdf_uploader"] = None
+    for key in ("uploaded_pdf_bytes", "uploaded_pdf_name", "file_signature", "processed_file_signature"):
+        st.session_state.pop(key, None)
+    for key in ("last_validation", "last_invoice_data", "last_extracted_text", "last_extraction_methods", "last_extraction_metadata", "last_history_id", "last_vendor_resolution_note", "processing_error", "process_step_durations"):
+        st.session_state.pop(key, None)
+    st.session_state["process_stage"] = 0
+    st.session_state["process_state"] = "pending"
+    st.session_state.pop("process_failed_stage", None)
 
-    upload_col, settings_col = st.columns([1.55, 1], gap="large")
-    with upload_col:
-        st.markdown('<div class="ii-section-title">Add invoice</div><div class="ii-section-subtitle">Choose a supplier invoice PDF. Digital and scanned documents are supported.</div>', unsafe_allow_html=True)
-        uploaded_file = st.file_uploader(
-            "Choose an invoice PDF", type=["pdf"], help="Upload a text-based or scanned PDF invoice.", key="invoice_pdf_uploader",
+
+if active_page == "Process Invoice":
+    # Prepared scenario loader: uses the same existing invoice pipeline.
+    SCENARIO_OPTIONS = {
+        "Happy path — approved invoice": {
+            "filename": "sample_invoice_INV-1001.pdf",
+            "expected": "Expected: invoice passes the normal vendor, duplicate and PO checks.",
+        },
+        "Duplicate invoice — exact duplicate": {
+            "filename": "edge_duplicate_INV-1001.pdf",
+            "expected": "Expected: duplicate detection identifies the previously submitted invoice.",
+        },
+        "Amount exceeds PO tolerance": {
+            "filename": "edge_amount_exceeds_INV-1002.pdf",
+            "expected": "Expected: PO amount/tolerance validation flags the invoice for review or rejection according to configured rules.",
+        },
+        "Missing PO number": {
+            "filename": "edge_missing_PO_INV-1004.pdf",
+            "expected": "Expected: missing PO information is surfaced and the invoice is routed for review.",
+        },
+        "Scanned invoice — OCR": {
+            "filename": "sample-scanned-invoice.pdf",
+            "expected": "Expected: scanned document text is extracted using OCR when native text is unavailable.",
+        },
+        "Unapproved vendor": {
+            "filename": "edge_unapproved_vendor_INV-1003.pdf",
+            "expected": "Expected: vendor approval validation prevents automatic approval.",
+        },
+    }
+
+    with st.expander("Prepared Scenarios", expanded=False):
+        st.markdown("Choose a tested scenario and load its PDF from your project folder. It will run through the same extraction, validation and history pipeline as a normal upload.")
+        selected_scenario = st.selectbox(
+            "Scenario", list(SCENARIO_OPTIONS.keys()), key="prepared_scenario_choice"
         )
-    with settings_col:
-        st.markdown('<div class="ii-section-title">Processing options</div><div class="ii-section-subtitle">Use forced OCR only for poor scans. AI runs conditionally when the fast parser needs help.</div>', unsafe_allow_html=True)
+        scenario_info = SCENARIO_OPTIONS[selected_scenario]
+        scenario_filename = scenario_info["filename"]
+
+        # Keep scenario PDFs in a predictable local folder. Also check the project
+        # root for convenience if the user already copied the PDFs there.
+        scenario_folder = PROJECT_DIR / "scenario_pdfs"
+        scenario_path = scenario_folder / scenario_filename
+        if not scenario_path.is_file():
+            root_candidate = PROJECT_DIR / scenario_filename
+            scenario_path = root_candidate if root_candidate.is_file() else scenario_path
+
+        st.caption(f"Scenario PDF: {scenario_filename}")
+        st.info(scenario_info["expected"])
+
+        if scenario_path.is_file():
+            st.caption(f"PDF found: {scenario_path.relative_to(PROJECT_DIR)}")
+            with open(scenario_path, "rb") as scenario_file:
+                scenario_bytes_for_preview = scenario_file.read()
+            st.download_button(
+                "View / download scenario PDF",
+                data=scenario_bytes_for_preview,
+                file_name=scenario_filename,
+                mime="application/pdf",
+                key="view_prepared_scenario_pdf",
+                use_container_width=True,
+            )
+        else:
+            st.warning(
+                f"PDF not found. Copy your tested PDF into "
+                f"`{scenario_folder}` (or the project root), then rerun the app."
+            )
+
+        if st.button(
+            "Load scenario into invoice processor",
+            key="load_prepared_scenario",
+            use_container_width=True,
+            disabled=(not scenario_path.is_file()),
+        ):
+            scenario_bytes = scenario_path.read_bytes()
+            if not scenario_bytes.startswith(b"%PDF-"):
+                st.error("The selected file does not have a valid PDF signature.")
+            else:
+                st.session_state["uploaded_pdf_bytes"] = scenario_bytes
+                st.session_state["uploaded_pdf_name"] = scenario_filename
+                st.session_state["file_signature"] = hashlib.sha256(scenario_bytes).hexdigest()
+                st.session_state.pop("processed_file_signature", None)
+                st.session_state["process_stage"] = 0
+                st.session_state["process_state"] = "pending"
+                st.session_state.pop("process_failed_stage", None)
+                for reset_key in (
+                    "last_validation", "last_invoice_data", "last_extracted_text",
+                    "last_extraction_methods", "last_extraction_metadata",
+                    "last_history_id", "last_vendor_resolution_note",
+                    "processing_error", "process_step_durations",
+                ):
+                    st.session_state.pop(reset_key, None)
+                st.success(f"Loaded {scenario_filename}. Continue below and click Process invoice now.")
+                st.rerun()
+
+    st.markdown('<div class="ii-section-title" style="margin-top:0">Add invoice</div><div class="ii-section-subtitle">Choose a supplier invoice PDF. Digital and scanned documents are supported.</div>', unsafe_allow_html=True)
+    uploaded_file = st.file_uploader(
+        "Choose an invoice PDF", type=["pdf"], help="Upload a text-based or scanned PDF invoice.", key="invoice_pdf_uploader",
+    )
+    if uploaded_file is not None:
+        file_bytes = uploaded_file.getvalue()
+        file_name = uploaded_file.name
+        st.session_state["uploaded_pdf_bytes"] = file_bytes
+        st.session_state["uploaded_pdf_name"] = file_name
+    else:
+        file_bytes = st.session_state.get("uploaded_pdf_bytes")
+        file_name = st.session_state.get("uploaded_pdf_name")
+
+    valid_pdf_selected = bool(file_bytes and file_bytes.startswith(b"%PDF-"))
+    if file_bytes:
+        st.markdown(
+            f'<div class="ii-card"><b style="color:#294765">Selected document</b><div style="margin-top:5px;color:#52677F">📄 {html_lib.escape(str(file_name or "Invoice PDF"))} · {len(file_bytes) / 1024:.1f} KB · {"PDF header verified" if valid_pdf_selected else "PDF signature not verified"}</div></div>',
+            unsafe_allow_html=True,
+        )
+        clear_col, _ = st.columns([1, 4])
+        with clear_col:
+            st.button("Remove selected file", key="remove_invoice_file", on_click=clear_invoice_upload, use_container_width=True)
+    else:
+        st.caption("No invoice selected yet.")
+
+    # The action is immediately below the upload control and is unavailable until
+    # a PDF with a valid signature is selected.
+    current_file_signature = hashlib.sha256(file_bytes).hexdigest() if file_bytes else None
+    already_processed = bool(current_file_signature and st.session_state.get("processed_file_signature") == current_file_signature)
+    process_clicked = st.button(
+        "Invoice processed" if already_processed else "Process invoice now",
+        type="primary", use_container_width=True,
+        key="run_invoice_processing", disabled=(not valid_pdf_selected or already_processed),
+    )
+    if already_processed:
+        st.caption("This exact file has already been processed. Upload a different file to start a new run.")
+
+    with st.expander("Processing options", expanded=False):
+        st.markdown("Use forced OCR only for poor scans. AI runs conditionally when the fast parser needs help.")
         force_ocr = st.checkbox(
             "Force OCR on every page", value=False,
             help="Leave off for normal digital PDFs. Turn on for poor-quality scans or pages whose text is not being read correctly.",
@@ -2537,16 +2915,9 @@ if active_page == "Process Invoice":
         with st.expander("About extraction options"):
             st.markdown("AI assists with reading unfamiliar invoice layouts. It does not make the financial approval decision. Deterministic checks remain responsible for vendor, duplicate, tax and PO validation.")
 
-    # --- Existing upload and processing pipeline: deliberately preserved. ---
-    if uploaded_file is not None:
-        file_bytes = uploaded_file.getvalue()
-        file_name = uploaded_file.name
-        st.session_state["uploaded_pdf_bytes"] = file_bytes
-        st.session_state["uploaded_pdf_name"] = file_name
-    else:
-        file_bytes = st.session_state.get("uploaded_pdf_bytes")
-        file_name = st.session_state.get("uploaded_pdf_name")
+    workflow_placeholder = st.empty()
 
+    # --- Existing upload and processing pipeline: deliberately preserved. ---
     if file_bytes:
         file_signature = hashlib.sha256(file_bytes).hexdigest()
         if st.session_state.get("file_signature") != file_signature:
@@ -2560,14 +2931,21 @@ if active_page == "Process Invoice":
                 "last_extraction_metadata", "processing_error", "last_history_id",
             ]:
                 st.session_state.pop(key, None)
-            workflow_placeholder.markdown(render_process_workflow(0, state="pending"), unsafe_allow_html=True)
+            st.session_state["process_state"] = "pending"
+            st.session_state.pop("processed_file_signature", None)
 
-        st.markdown(
-            f'<div class="ii-card"><b style="color:#294765">Selected document</b><div style="margin-top:5px;color:#52677F">📄 {html_lib.escape(str(file_name))} · {len(file_bytes) / 1024:.1f} KB · PDF ready</div></div>',
-            unsafe_allow_html=True,
-        )
+        current_state = st.session_state.get("process_state", "pending")
+        if current_state in {"running", "done", "failed"} and not process_clicked:
+            workflow_placeholder.markdown(
+                render_process_workflow(
+                    int(st.session_state.get("process_stage", 0)),
+                    (st.session_state.get("last_validation") or {}).get("decision"),
+                    current_state, st.session_state.get("process_failed_stage"),
+                ),
+                unsafe_allow_html=True,
+            )
 
-        if st.button("Process invoice now", type="primary", use_container_width=True, key="run_invoice_processing"):
+        if process_clicked:
             try:
                 st.session_state.pop("processing_error", None)
                 st.session_state["process_stage"] = 0
@@ -2592,6 +2970,8 @@ if active_page == "Process Invoice":
                     if not extracted_text.strip():
                         raise ValueError("No readable text was found in the invoice.")
                     status.write("PDF text extraction completed.")
+                    st.session_state["last_extracted_text"] = extracted_text
+                    st.session_state["last_extraction_methods"] = extraction_methods
                     st.session_state["process_stage"] = 1
                     workflow_placeholder.markdown(render_process_workflow(1, state="running"), unsafe_allow_html=True)
 
@@ -2601,6 +2981,8 @@ if active_page == "Process Invoice":
                     st.session_state["process_step_durations"]["fields"] = (time.perf_counter() - fields_started_at) * 1000
                     status.write(f"Extraction method: {extraction_metadata['method']}")
                     status.write("Invoice field extraction completed.")
+                    st.session_state["last_invoice_data"] = invoice_data
+                    st.session_state["last_extraction_metadata"] = extraction_metadata
                     st.session_state["process_stage"] = 2
                     workflow_placeholder.markdown(render_process_workflow(2, state="running"), unsafe_allow_html=True)
 
@@ -2608,6 +2990,7 @@ if active_page == "Process Invoice":
                     vendor_started_at = time.perf_counter()
                     vendor_resolution_note = resolve_vendor_id_from_master(invoice_data, purchase_orders)
                     st.session_state["process_step_durations"]["vendor"] = (time.perf_counter() - vendor_started_at) * 1000
+                    st.session_state["last_vendor_resolution_note"] = vendor_resolution_note
                     st.session_state["process_stage"] = 3
                     workflow_placeholder.markdown(render_process_workflow(3, state="running"), unsafe_allow_html=True)
 
@@ -2638,6 +3021,7 @@ if active_page == "Process Invoice":
                     if vendor_resolution_note:
                         result["reason"] = result["reason"] + "\n\nVendor identity: " + vendor_resolution_note
                     status.write("Validation completed.")
+                    st.session_state["last_validation"] = result
                     st.session_state["process_stage"] = 4
                     workflow_placeholder.markdown(render_process_workflow(4, state="running"), unsafe_allow_html=True)
 
@@ -2654,6 +3038,7 @@ if active_page == "Process Invoice":
                     st.session_state["last_extraction_methods"] = extraction_methods
                     st.session_state["process_stage"] = 5
                     st.session_state["process_state"] = "done"
+                    st.session_state["processed_file_signature"] = file_signature
                     workflow_placeholder.markdown(render_process_workflow(5, result["decision"], "done"), unsafe_allow_html=True)
                     status.update(label="Invoice processing completed!", state="complete", expanded=True)
             except Exception as error:
@@ -2683,59 +3068,13 @@ if active_page == "Process Invoice":
                 extraction_methods = st.session_state.get("last_extraction_methods", [])
                 extraction_source_labels(extraction_methods, extraction_metadata)
 
-                extracted_col, validation_col = st.columns([1, 1.15], gap="large")
-                with extracted_col:
-                    st.markdown('<div class="ii-section-title" style="margin-top:0">Extracted invoice fields</div>', unsafe_allow_html=True)
-                    display_rows = []
-                    for field, value in invoice_data.items():
-                        if field in {"Subtotal", "GST", "Total Amount"}:
-                            shown_value = format_inr(value, invoice_data.get("Currency") or "INR")
-                        else:
-                            shown_value = value if value else "Not found"
-                        display_rows.append({"Invoice field": field, "Extracted value": shown_value})
-                    show_light_table(pd.DataFrame(display_rows), key="process_extracted_fields")
-                    resolution_note = st.session_state.get("last_vendor_resolution_note")
-                    if resolution_note:
-                        st.info("Vendor ID source: " + resolution_note)
-                with validation_col:
-                    st.markdown('<div class="ii-section-title" style="margin-top:0">Validation checks</div>', unsafe_allow_html=True)
-                    show_light_table(pd.DataFrame(result["checks"]), key="process_validation_checks")
-
-                line_items = extraction_metadata.get("line_items", [])
-                if line_items:
-                    with st.expander(f"Line-item details · {len(line_items)} item(s)"):
-                        line_item_rows = []
-                        for index, item in enumerate(line_items, start=1):
-                            line_item_rows.append({
-                                "Item": index, "Item code": item.get("item_code", ""),
-                                "Description": item.get("description") or "Not extracted",
-                                "Quantity": item.get("quantity"), "Unit": item.get("unit", ""),
-                                "Unit price": format_inr(item.get("unit_price"), invoice_data.get("Currency") or "INR"),
-                                "Line amount": format_inr(item.get("amount"), invoice_data.get("Currency") or "INR"),
-                            })
-                        show_light_table(pd.DataFrame(line_item_rows), key="process_line_items")
-
-                po_summary = result.get("po_summary")
-                if po_summary:
-                    st.markdown('<div class="ii-section-title">Purchase-order amount comparison</div>', unsafe_allow_html=True)
-                    currency = invoice_data.get("Currency") or "INR"
-                    amount_rows = [
-                        {"Description": "Original PO amount", "Amount": format_inr(po_summary["PO Amount"], currency)},
-                        {"Description": "Previously approved invoices", "Amount": format_inr(po_summary["Previously Approved"], currency)},
-                        {"Description": "Current invoice", "Amount": format_inr(po_summary["Current Invoice"], currency)},
-                        {"Description": "Cumulative invoice amount", "Amount": format_inr(po_summary["Cumulative Amount"], currency)},
-                        {"Description": "Maximum allowed including tolerance", "Amount": format_inr(po_summary["Maximum Allowed"], currency)},
-                        {"Description": "Remaining PO budget after approved spend", "Amount": format_inr(po_summary["Remaining Allowed"], currency)},
-                        {"Description": "Projected remaining if approved", "Amount": format_inr(po_summary["Projected Remaining"], currency)},
-                    ]
-                    show_light_table(pd.DataFrame(amount_rows), key="process_po_comparison")
-                    st.caption(f"Configured PO tolerance: {po_summary['Tolerance']}%")
-
-                with st.expander("Technical details and extraction notes"):
-                    st.caption("PDF text extraction by page")
+                st.markdown('<div class="ii-section-title" style="margin-top:18px">Processing results</div>', unsafe_allow_html=True)
+                st.caption("Field-level extraction, arithmetic checks, duplicate results and PO matching evidence are available in the corresponding expandable workflow stages above.")
+                with st.expander("Extraction warnings and technical notes", expanded=bool(extraction_metadata.get("warnings") or extraction_metadata.get("informational"))):
+                    st.write("**PDF extraction methods**")
                     for method in extraction_methods:
                         st.write(method)
-                    st.caption("Field extraction method")
+                    st.write("**Field extraction method**")
                     st.write(extraction_metadata.get("method", "Unknown"))
                     for note in extraction_metadata.get("informational", []):
                         st.info(note)
@@ -2885,7 +3224,7 @@ if active_page == "Process Invoice":
                             st.success("Invoice escalation recorded in the review audit log.")
                             st.rerun()
     else:
-        st.markdown('<div class="ii-empty">Upload an invoice PDF to begin. The step-by-step workflow will appear above.</div>', unsafe_allow_html=True)
+        st.markdown('<div class="ii-empty">Upload a supplier invoice PDF, then select <b>Process invoice now</b>. The expandable processing trace will appear here after processing starts.</div>', unsafe_allow_html=True)
 
 
 # 11. INVOICE HISTORY
