@@ -1,4 +1,4 @@
-# Zamp.AI – Intelligent Invoice Processing System
+# AI – Intelligent Invoice Processing System
 
 Intelligent Invoice Processing System is an AI-assisted invoice processing application designed to automate invoice data extraction, validation, duplicate detection, purchase order matching, and exception handling.
 
